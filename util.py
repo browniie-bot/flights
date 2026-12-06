@@ -1,4 +1,4 @@
-from twilio.rest import TwilioRestClient
+from twilio.rest import Client
 
 def init_loggers(filename):
     """ Return two loggers: (one that logs to file and console, one that logs to file only). """
@@ -19,7 +19,7 @@ def init_SMS_messenger(account_sid, auth_token, to_number, from_number):
     def send_SMS(message):
         """ Send an SMS message using Twilio. """
 
-        client = TwilioRestClient(account_sid, auth_token)
+        client = Client(account_sid, auth_token)
         client.messages.create(
             to    = to_number,
             from_ = from_number,
